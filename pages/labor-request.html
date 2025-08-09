@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب العمالة - درب العلا</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional styles for labor request page */
+        .labor-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .labor-hero h1 {
+            font-family: var(--font-amiri);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .labor-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-family: var(--font-amiri);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: var(--font-cairo);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background:#0b3935;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .info-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-family: var(--font-amiri);
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .labor-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .labor-hero p {
+                font-size: 1.1rem;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>درب العلا</h2>
+                    <span>للسفريات والخدمات</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="../index.html#services" class="nav-link">خدماتنا</a></li>
+                    <li><a href="../index.html#stats" class="nav-link">درب العلا في أرقام</a></li>
+                    <li><a href="about.html" class="nav-link">من نحن</a></li>
+                    <li><a href="../index.html#contact" class="nav-link">اتصل بنا</a></li>
+                    <li><a href="labor-request.html" class="nav-link btn-primary active">طلب العمالة</a></li>
+                    <li><a href="join-us.html" class="nav-link btn-secondary">انضم إلينا</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Labor Hero -->
+    <section class="labor-hero">
+        <div class="container">
+            <h1>خلي الأيدي العاملة علينا</h1>
+            <p>نوفر لك أفضل العمالة المتخصصة من جميع أنحاء العالم</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>طلب استقدام عمالة</h2>
+                    <p>املأ النموذج أدناه وسنتواصل معك في أقرب وقت ممكن</p>
+                </div>
+                
+                <form id="laborRequestForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">الاسم الكامل <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الجوال <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="country">الدولة المراد استقدام العمالة منها <span class="required">*</span></label>
+                            <select id="country" name="country" required>
+                                <option value="">اختر الدولة</option>
+                                <option value="philippines">الفلبين</option>
+                                <option value="indonesia">إندونيسيا</option>
+                                <option value="bangladesh">بنغلاديش</option>
+                                <option value="india">الهند</option>
+                                <option value="pakistan">باكستان</option>
+                                <option value="sri_lanka">سريلانكا</option>
+                                <option value="nepal">نيبال</option>
+                                <option value="ethiopia">إثيوبيا</option>
+                                <option value="uganda">أوغندا</option>
+                                <option value="kenya">كينيا</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="laborCount">عدد العمالة المطلوبة <span class="required">*</span></label>
+                            <input type="number" id="laborCount" name="laborCount" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobTitle">التخصص أو الوظيفة المطلوبة <span class="required">*</span></label>
+                        <select id="jobTitle" name="jobTitle" required>
+                            <option value="">اختر التخصص</option>
+                            <option value="housemaid">عاملة منزلية</option>
+                            <option value="driver">سائق</option>
+                            <option value="cook">طباخ/طباخة</option>
+                            <option value="nanny">مربية أطفال</option>
+                            <option value="gardener">بستاني</option>
+                            <option value="cleaner">عامل نظافة</option>
+                            <option value="security">حارس أمن</option>
+                            <option value="construction">عامل بناء</option>
+                            <option value="electrician">كهربائي</option>
+                            <option value="plumber">سباك</option>
+                            <option value="mechanic">ميكانيكي</option>
+                            <option value="nurse">ممرض/ممرضة</option>
+                            <option value="caregiver">مقدم رعاية</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">ملاحظات إضافية</label>
+                        <textarea id="notes" name="notes" placeholder="أي متطلبات خاصة أو ملاحظات إضافية..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>لماذا تختار خدماتنا؟</h2>
+                <p>نقدم لك أفضل الخدمات في استقدام العمالة</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ضمان الجودة</h3>
+                    <p>نضمن لك الحصول على عمالة مدربة ومؤهلة تلبي احتياجاتك بأعلى معايير الجودة</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>سرعة الإنجاز</h3>
+                    <p>نعمل على إنجاز معاملاتك في أسرع وقت ممكن مع الحفاظ على دقة الإجراءات</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم مستمر</h3>
+                    <p>فريق خدمة العملاء متاح على مدار الساعة لمساعدتك ومتابعة طلبك</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>إجراءات قانونية</h3>
+                    <p>جميع إجراءاتنا قانونية ومعتمدة من الجهات الرسمية المختصة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>درب العلا</h3>
+                    <p>شريككم الموثوق في رحلة السفر والخدمات المتميزة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">الحج والعمرة</a></li>
+                        <li><a href="#">حجز الطيران</a></li>
+                        <li><a href="#">الأيدي العاملة</a></li>
+                        <li><a href="#">التأشيرات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="labor-request.html">طلب العمالة</a></li>
+                        <li><a href="join-us.html">انضم إلينا</a></li>
+                        <li><a href="../index.html#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i>+967 777 777 777</p>
+                        <p><i class="fas fa-envelope"></i> ex@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> اليمن , صنعاء</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 درب العلا. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // Form submission handling
+        document.getElementById('laborRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.fullName || !data.phone || !data.email || !data.country || !data.jobTitle || !data.laborCount) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+
